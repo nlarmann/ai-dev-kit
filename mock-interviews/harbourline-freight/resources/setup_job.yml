@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    hl_00_generate_scaffold_data:
+      name: hl_00_generate_scaffold_data
+      description: Builds the Harbourline replica data and the production system-table snapshot. Run once after deploy.
+      tasks:
+        - task_key: generate
+          notebook_task:
+            notebook_path: ../src/setup/00_generate_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              ops_schema: ${var.ops_schema}
+      # No compute block: runs on serverless jobs compute.

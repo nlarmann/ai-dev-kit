@@ -1,0 +1,25 @@
+# Harbourline Freight — steering review scaffold (mock interview)
+# Deploy to your own Databricks Free Edition workspace. See SETUP.md.
+bundle:
+  name: harbourline_scaffold
+
+variables:
+  catalog:
+    description: Unity Catalog catalog to build the replica in (Free Edition default is "workspace")
+    default: workspace
+  schema:
+    description: Schema for Harbourline business data and pipeline tables
+    default: harbourline
+  ops_schema:
+    description: Schema for the snapshot of Harbourline's production system tables
+    default: harbourline_ops
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
